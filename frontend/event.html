@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Event details - Book tickets on TicketHive">
+    <meta name="theme-color" content="#6366f1">
+    <title>Event Details - TicketHive</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo" aria-label="TicketHive Home">🎫 TicketHive</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links" id="auth-nav">
+                    <!-- Navigation will be dynamically updated based on auth state -->
+                    <li><a href="/login.html">Login</a></li>
+                    <li><a href="/register.html">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" role="main">
+        <div id="message-container" role="alert" aria-live="polite"></div>
+        <div id="event-detail-container" aria-busy="true">
+            <div class="loading-container">
+                <div class="loading loading-lg"></div>
+                <p>Loading event details...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; 2024 TicketHive. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get event ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const eventId = urlParams.get('id');
+            
+            if (eventId) {
+                App.loadEventDetails(eventId);
+            } else {
+                document.getElementById('event-detail-container').innerHTML = `
+                    <div class="error-state">
+                        <p class="message message-error">Event not found</p>
+                        <a href="/" class="btn btn-secondary">Back to Events</a>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

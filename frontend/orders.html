@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Orders - View and manage your ticket orders on TicketHive">
+    <meta name="theme-color" content="#6366f1">
+    <title>My Orders - TicketHive</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo" aria-label="TicketHive Home">🎫 TicketHive</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links" id="auth-nav">
+                    <!-- Navigation will be dynamically updated based on auth state -->
+                    <li><a href="/login.html">Login</a></li>
+                    <li><a href="/register.html">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" role="main">
+        <section class="orders-section" aria-labelledby="orders-heading">
+            <div class="section-header">
+                <h1 id="orders-heading">My Orders</h1>
+                <p class="section-subtitle">View and manage your ticket orders</p>
+            </div>
+            <div id="message-container" role="alert" aria-live="polite"></div>
+            <div id="orders-container" aria-busy="true">
+                <div class="loading-container">
+                    <div class="loading loading-lg"></div>
+                    <p>Loading orders...</p>
+                </div>
+            </div>
+            <!-- Pagination -->
+            <nav id="pagination-container" class="pagination" aria-label="Orders pagination"></nav>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; 2024 TicketHive. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Require authentication for orders page
+            if (!Auth.requireAuth()) return;
+            
+            App.loadOrders();
+        });
+    </script>
+</body>
+</html>

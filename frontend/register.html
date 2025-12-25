@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create a TicketHive account - Sign up to book event tickets">
+    <meta name="theme-color" content="#6366f1">
+    <title>Register - TicketHive</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card card">
+            <h1>🎫 TicketHive</h1>
+            <h2>Create Account</h2>
+            <div id="message-container" role="alert" aria-live="polite"></div>
+            <form id="register-form" data-ajax data-action="register" novalidate>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required minlength="8" placeholder="Minimum 8 characters" autocomplete="new-password" aria-describedby="password-hint">
+                    <small id="password-hint">Password must be at least 8 characters</small>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm_password" required minlength="8" placeholder="Confirm your password" autocomplete="new-password">
+                </div>
+                <button type="submit" id="register-btn" class="btn btn-primary btn-block">
+                    <span class="btn-text">Create Account</span>
+                </button>
+            </form>
+            <p class="text-center mt-3">
+                Already have an account? <a href="/login.html">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/main.js"></script>
+    <script>
+        // Redirect to home if already authenticated
+        document.addEventListener('DOMContentLoaded', () => {
+            if (Auth.isAuthenticated()) {
+                window.location.href = CONFIG.ROUTES.HOME;
+            }
+        });
+
+        // Validate password confirmation before form submission
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                e.stopPropagation();
+                App.showMessage('Passwords do not match', 'error');
+                return false;
+            }
+        }, true);
+    </script>
+</body>
+</html>
